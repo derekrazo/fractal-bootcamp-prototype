@@ -1,0 +1,125 @@
+/*
+ * FRACTAL BOOTCAMP - ACCORDIONS
+ * Accordion/FAQ component styles
+ */
+
+/* Accordion container */
+.accordion {
+  max-width: var(--container-md);
+  margin: 0 auto;
+}
+
+/* Accordion item */
+.accordion-item {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-sm);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.accordion-item:hover {
+  border-color: var(--color-accent-primary);
+}
+
+/* Accordion header (clickable) */
+.accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition-normal);
+}
+
+.accordion-header:hover {
+  background: var(--color-bg-tertiary);
+}
+
+.accordion-title {
+  flex: 1;
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* Accordion icon */
+.accordion-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--color-accent-primary);
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  transition: transform var(--transition-slow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.accordion-item.open .accordion-icon {
+  transform: rotate(90deg);
+}
+
+/* Accordion content (expandable) */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-slow) ease;
+}
+
+.accordion-item.open .accordion-content {
+  max-height: 1000px; /* Large enough to fit content */
+}
+
+.accordion-body {
+  padding: 0 var(--space-lg) var(--space-lg);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-loose);
+}
+
+.accordion-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Accordion list (multiple accordions) */
+.accordion-list {
+  margin: var(--space-xl) 0;
+}
+
+/* Compact accordion variant */
+.accordion-compact .accordion-item {
+  margin-bottom: var(--space-xs);
+}
+
+.accordion-compact .accordion-header {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.accordion-compact .accordion-title {
+  font-size: var(--font-size-body);
+}
+
+.accordion-compact .accordion-body {
+  padding: 0 var(--space-md) var(--space-md);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .accordion-header {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .accordion-title {
+    font-size: var(--font-size-body);
+  }
+
+  .accordion-body {
+    padding: 0 var(--space-md) var(--space-md);
+    font-size: var(--font-size-body-sm);
+  }
+}

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apply to Fractal Bootcamp. Spring 2026 cohort starts Feb 2.">
+  <title>Apply | Fractal Bootcamp</title>
+
+  <link rel="stylesheet" href="css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Multi-step form specific styles */
+    .form-step {
+      display: none;
+    }
+
+    .form-step.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-xl);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--color-accent-primary);
+      transition: width 0.3s ease;
+    }
+
+    .progress-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--space-xl);
+      position: relative;
+    }
+
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      flex: 1;
+      position: relative;
+    }
+
+    .progress-step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background: var(--color-bg-secondary);
+      border: 2px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-semibold);
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    .progress-step.active .progress-step-circle {
+      background: var(--color-accent-primary);
+      border-color: var(--color-accent-primary);
+      color: var(--color-bg-primary);
+    }
+
+    .progress-step.completed .progress-step-circle {
+      background: var(--color-accent-primary);
+      border-color: var(--color-accent-primary);
+      color: var(--color-bg-primary);
+    }
+
+    .progress-step-label {
+      font-size: var(--font-size-body-sm);
+      color: var(--color-text-secondary);
+      text-align: center;
+    }
+
+    .progress-step.active .progress-step-label {
+      color: var(--color-accent-primary);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .form-group {
+      margin-bottom: var(--space-lg);
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+    }
+
+    .form-label.required::after {
+      content: '*';
+      color: var(--color-accent-primary);
+      margin-left: 4px;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      color: var(--color-text-primary);
+      font-size: var(--font-size-body);
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-color: var(--color-accent-primary);
+      outline: none;
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .form-helper {
+      font-size: var(--font-size-body-sm);
+      color: var(--color-text-secondary);
+      margin-top: var(--space-xs);
+    }
+
+    @media (max-width: 640px) {
+      .progress-steps {
+        gap: var(--space-xs);
+      }
+
+      .progress-step-label {
+        font-size: 11px;
+      }
+
+      .progress-step-circle {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <nav class="nav">
+      <a href="/" class="nav-logo">
+        <span>Fractal Bootcamp</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="outcomes.html" class="nav-link">Alumni Stories</a></li>
+        <li><a href="team.html" class="nav-link">Team</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ</a></li>
+      </ul>
+
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="section">
+      <div class="container container-md">
+        <h1 class="text-center" style="margin-bottom: var(--space-md);">Apply to Fractal Bootcamp</h1>
+        <p class="text-center" style="color: var(--color-text-secondary); margin-bottom: var(--space-3xl);">
+          Spring 2026 Cohort • Feb 2 - May 2, 2026 • 15 spots available
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+          <div class="progress-step active" data-step="1">
+            <div class="progress-step-circle">1</div>
+            <div class="progress-step-label">Contact</div>
+          </div>
+          <div class="progress-step" data-step="2">
+            <div class="progress-step-circle">2</div>
+            <div class="progress-step-label">Background</div>
+          </div>
+          <div class="progress-step" data-step="3">
+            <div class="progress-step-circle">3</div>
+            <div class="progress-step-label">Goals</div>
+          </div>
+          <div class="progress-step" data-step="4">
+            <div class="progress-step-circle">4</div>
+            <div class="progress-step-label">Logistics</div>
+          </div>
+          <div class="progress-step" data-step="5">
+            <div class="progress-step-circle">5</div>
+            <div class="progress-step-label">Review</div>
+          </div>
+        </div>
+
+        <!-- Multi-step Form -->
+        <form id="applicationForm" class="card-static">
+
+          <!-- Step 1: Contact Info -->
+          <div class="form-step active" data-step="1">
+            <h2 style="margin-bottom: var(--space-lg);">Contact Information</h2>
+
+            <div class="form-group">
+              <label class="form-label required" for="firstName">First Name</label>
+              <input type="text" id="firstName" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="lastName">Last Name</label>
+              <input type="text" id="lastName" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="email">Email Address</label>
+              <input type="email" id="email" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="phone">Phone Number</label>
+              <input type="tel" id="phone" class="form-input" required>
+              <div class="form-helper">We'll use this to schedule your interview</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="linkedin">LinkedIn Profile (Optional)</label>
+              <input type="url" id="linkedin" class="form-input" placeholder="https://linkedin.com/in/...">
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-primary" onclick="nextStep()">Next →</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Background -->
+          <div class="form-step" data-step="2">
+            <h2 style="margin-bottom: var(--space-lg);">Your Background</h2>
+
+            <div class="form-group">
+              <label class="form-label required" for="education">Highest Education Level</label>
+              <select id="education" class="form-select" required>
+                <option value="">Select...</option>
+                <option value="highschool">High School</option>
+                <option value="some-college">Some College</option>
+                <option value="bachelors">Bachelor's Degree</option>
+                <option value="masters">Master's Degree</option>
+                <option value="phd">PhD</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="codingExperience">Coding Experience</label>
+              <select id="codingExperience" class="form-select" required>
+                <option value="">Select...</option>
+                <option value="none">No experience</option>
+                <option value="some">Some self-study (< 3 months)</option>
+                <option value="moderate">Moderate experience (3-12 months)</option>
+                <option value="extensive">Extensive experience (1+ years)</option>
+                <option value="professional">Professional developer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="currentRole">Current Role/Status</label>
+              <input type="text" id="currentRole" class="form-input" placeholder="e.g. Product Manager at Startup" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="whyNow">Why are you applying now?</label>
+              <textarea id="whyNow" class="form-textarea" placeholder="Tell us what brings you to Fractal at this moment..." required></textarea>
+              <div class="form-helper">50-200 words</div>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep()">Next →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Goals -->
+          <div class="form-step" data-step="3">
+            <h2 style="margin-bottom: var(--space-lg);">Your Goals</h2>
+
+            <div class="form-group">
+              <label class="form-label required" for="whyEngineering">Why do you want to become an AI engineer?</label>
+              <textarea id="whyEngineering" class="form-textarea" required></textarea>
+              <div class="form-helper">Be specific. What excites you about engineering?</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="careerGoal">Career Goal (1 year from now)</label>
+              <select id="careerGoal" class="form-select" required>
+                <option value="">Select...</option>
+                <option value="startup-engineer">Engineer at startup</option>
+                <option value="founding-engineer">Founding engineer</option>
+                <option value="freelance">Freelance developer</option>
+                <option value="career-switch">Career switcher (specific company)</option>
+                <option value="startup-founder">Start my own company</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="salaryGoal">Target Salary</label>
+              <select id="salaryGoal" class="form-select" required>
+                <option value="">Select...</option>
+                <option value="70-90k">$70K - $90K</option>
+                <option value="90-110k">$90K - $110K</option>
+                <option value="110-130k">$110K - $130K</option>
+                <option value="130k+">$130K+</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="portfolioLinks">Any code you've written? (GitHub, projects, etc.)</label>
+              <textarea id="portfolioLinks" class="form-textarea" placeholder="Share links to any code you're proud of..."></textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep()">Next →</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Logistics -->
+          <div class="form-step" data-step="4">
+            <h2 style="margin-bottom: var(--space-lg);">Logistics</h2>
+
+            <div class="form-group">
+              <label class="form-label required" for="location">Where will you be during the program?</label>
+              <input type="text" id="location" class="form-input" placeholder="e.g. Brooklyn, NYC" required>
+              <div class="form-helper">Program is in-person in NYC</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="commitment">Can you commit 60 hours/week for 12 weeks?</label>
+              <select id="commitment" class="form-select" required>
+                <option value="">Select...</option>
+                <option value="yes">Yes, full-time commitment</option>
+                <option value="maybe">Maybe, need to discuss details</option>
+                <option value="no">No, I need part-time</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="hasMac">Do you have a Mac computer?</label>
+              <select id="hasMac" class="form-select" required>
+                <option value="">Select...</option>
+                <option value="yes">Yes</option>
+                <option value="will-buy">No, but I'll purchase one</option>
+                <option value="no">No, this is a blocker</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="funding">How will you fund the bootcamp?</label>
+              <select id="funding" class="form-select" required>
+                <option value="">Select...</option>
+                <option value="savings">Personal savings</option>
+                <option value="payment-plan">Payment plan</option>
+                <option value="scholarship">Applying for scholarship</option>
+                <option value="family">Family support</option>
+                <option value="loan">Loan/financing</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="startDate">Which cohort are you applying for?</label>
+              <select id="startDate" class="form-select">
+                <option value="spring-2026">Spring 2026 (Feb 2 - May 2)</option>
+                <option value="summer-2026">Summer 2026 (May - Aug)</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep()">Review →</button>
+            </div>
+          </div>
+
+          <!-- Step 5: Review & Submit -->
+          <div class="form-step" data-step="5">
+            <h2 style="margin-bottom: var(--space-lg);">Review Your Application</h2>
+
+            <div class="card" style="margin-bottom: var(--space-lg);">
+              <h3>What Happens Next?</h3>
+              <ol style="margin-left: var(--space-md);">
+                <li style="margin-bottom: var(--space-sm);">You submit this application (takes ~15 minutes)</li>
+                <li style="margin-bottom: var(--space-sm);">We review it within 24-48 hours</li>
+                <li style="margin-bottom: var(--space-sm);">If it's a good fit, we'll invite you to a call</li>
+                <li style="margin-bottom: var(--space-sm);">Call with our team (45 minutes)</li>
+                <li>Admission decision within 24 hours</li>
+              </ol>
+            </div>
+
+            <div class="form-group">
+              <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer;">
+                <input type="checkbox" id="terms" required>
+                <span>I agree to the <a href="privacy.html" target="_blank">privacy policy</a> and understand this is a full-time, in-person program</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer;">
+                <input type="checkbox" id="newsletter">
+                <span>Send me the weekly Fractal newsletter (coding tips, alumni stories, NYC startup news)</span>
+              </label>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+              <button type="submit" class="btn btn-primary btn-lg">Submit Application →</button>
+            </div>
+          </div>
+
+        </form>
+
+        <!-- Help section -->
+        <div style="text-align: center; margin-top: var(--space-xl); color: var(--color-text-secondary);">
+          <p>Questions? <a href="mailto:admissions@fractalbootcamp.com" class="link">Email us</a> or <a href="https://cal.com/shanthis/intro" class="link" target="_blank">book a call</a></p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom text-center">
+        <p>© 2025 Fractal Bootcamp. NYC.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Multi-step form logic
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    function updateProgress() {
+      const progressFill = document.getElementById('progressFill');
+      const percentage = (currentStep / totalSteps) * 100;
+      progressFill.style.width = percentage + '%';
+
+      // Update step indicators
+      document.querySelectorAll('.progress-step').forEach((step, index) => {
+        const stepNumber = index + 1;
+        if (stepNumber < currentStep) {
+          step.classList.add('completed');
+          step.classList.remove('active');
+        } else if (stepNumber === currentStep) {
+          step.classList.add('active');
+          step.classList.remove('completed');
+        } else {
+          step.classList.remove('active', 'completed');
+        }
+      });
+    }
+
+    function showStep(step) {
+      document.querySelectorAll('.form-step').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      const stepElement = document.querySelector(`.form-step[data-step="${step}"]`);
+      if (stepElement) {
+        stepElement.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      updateProgress();
+    }
+
+    function nextStep() {
+      // Basic validation for current step
+      const currentStepElement = document.querySelector(`.form-step[data-step="${currentStep}"]`);
+      const requiredFields = currentStepElement.querySelectorAll('[required]');
+      let isValid = true;
+
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          isValid = false;
+          field.style.borderColor = 'var(--color-error)';
+          setTimeout(() => {
+            field.style.borderColor = '';
+          }, 2000);
+        }
+      });
+
+      if (isValid && currentStep < totalSteps) {
+        currentStep++;
+        showStep(currentStep);
+      } else if (!isValid) {
+        alert('Please fill in all required fields');
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }
+
+    // Form submission
+    document.getElementById('applicationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // In a real app, this would submit to a server
+      alert('Application submitted! We\'ll review it and get back to you within 24-48 hours. Check your email.');
+
+      // Could redirect to a thank you page
+      // window.location.href = 'thank-you.html';
+    });
+
+    // Initialize
+    updateProgress();
+  </script>
+</body>
+</html>
